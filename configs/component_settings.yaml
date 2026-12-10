@@ -1,0 +1,23 @@
+schema_version: 1
+model_components:
+  mirna_cnn_output_dim: 128
+  rna_fm_backbone: rna_fm_t12
+  drug_gat_atom_input_dim: 69
+  drug_gat_hidden_dim: 128
+  drug_gat_output_dim: 128
+  drug_gat_heads: 2
+  drug_gat_layers: 3
+  chemberta_backbone: DeepChem/ChemBERTa-77M-MLM
+  pair_representation: "concat(m, d, abs(m-d), m*d)"
+  predictor_layers: [512, 256, 1]
+training:
+  loss: BCELoss
+  optimizer: Adam
+  learning_rate: 0.0005
+  weight_decay: 0.0005
+  batch_size: 32
+  epochs: 80
+  early_stopping_patience: 12
+  checkpoint_policy: highest_validation_aupr
+  classification_threshold_policy: highest_validation_f1
+seeds: [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84]
