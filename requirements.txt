@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+PyYAML
+openpyxl
+rdkit
+torch
+torch-geometric
+transformers
+rna-fm==0.2.2
